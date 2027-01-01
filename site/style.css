@@ -33,7 +33,7 @@ html {
     scrollbar-gutter: stable;
 }
 
-/* Keep the page still while the menu is open. */
+/* Keep the page still while the menu or a picture is open. */
 html:has(dialog[open]) {
     overflow: hidden;
 }
@@ -96,12 +96,18 @@ section {
     padding: 32px 0;
 }
 
-.gallery img {
-    width: 100%;
+.gallery a {
+    display: block;
     margin-bottom: 12px;
+    break-inside: avoid;
+    cursor: zoom-in;
 }
 
-/* Menu */
+.gallery img {
+    width: 100%;
+}
+
+/* Menu and enlarged picture */
 
 .icon-button {
     position: fixed;
@@ -165,6 +171,17 @@ dialog::backdrop {
 
 .menu a:hover {
     color: var(--text);
+}
+
+.lightbox {
+    cursor: zoom-out;
+}
+
+.lightbox img {
+    width: 100%;
+    height: 100%;
+    padding: 52px 16px 16px;
+    object-fit: contain;
 }
 
 @media (min-width: 600px) {
