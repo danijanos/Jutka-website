@@ -73,14 +73,14 @@ DNS is managed at 123-reg. Keep the NS and SOA records and the `_github-pages-ch
 - `site/style.css` is W3Schools' W3.CSS framework with its `w3-` prefix renamed to `fj-`, left over from the original template. W3.CSS documentation applies if you swap the prefix. Most of it is unused; milestone 3 replaces it.
 - Site-specific styling is in the `<style>` block and inline `style` attributes in `site/index.html`. Many `fj-` utilities use `!important`, so inline styles can't override them.
 - Breakpoints: small ≤600px, medium 601–992px, large ≥993px (`fj-hide-small`, `fj-hide-medium`, `fj-hide-large`).
-- On large screens a fixed 40%-wide sidebar shows the portrait, and `.fj-main` has a matching inline `margin-left:40%`; keep the two in sync.
-- The portrait is referenced three times: the `.bgimg` background (large) and two header `<img>` tags (medium, small). Update all three together.
+- On large screens a fixed 40%-wide sidebar shows the `.bgimg` background image, and `.fj-main` has a matching inline `margin-left:40%`; keep the two in sync.
+- `.bgimg` shows her archive box artwork as a placeholder until Judit provides a new portrait. Small and medium screens have no header image, because the same artwork comes first in the portfolio; add the portrait to the header there when it arrives.
 - `#mySidebar` is the slide-in menu, toggled by the inline script. Its links target the section ids.
 - The portfolio grid is two independent columns of stacked images, so an image's position depends on its column.
 
 ## Milestones
 
 1. **CI/CD and hosting**: pipeline written; finish the one-time setup above.
-2. **Content**: biography, research and publications, CV as PDF, project titles and descriptions, contact email. The current About text is a one-line stand-in, and the image alt texts are drafts for Judit to check.
+2. **Content**: biography, research and publications, CV as PDF, project titles and descriptions, contact email, new portrait. The current About text is a one-line stand-in, and the image alt texts are drafts for Judit to check.
 3. **Design**: replace `style.css` with a small hand-written stylesheet, move inline styles and script out of the HTML, and make the menu usable by keyboard. Host the font locally and drop Font Awesome, so that visitors' browsers contact no third parties.
 4. **Launch polish**: page description and link-preview tags, favicon, 404 page, resized images.
