@@ -8,6 +8,8 @@ function enlargeImage(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
 
     event.preventDefault();
+    // Otherwise the previous picture stays visible while the new one loads.
+    enlargedImage.removeAttribute("src");
     enlargedImage.src = event.currentTarget.href;
     enlargedImage.alt = event.currentTarget.querySelector("img").alt;
     lightbox.showModal();
