@@ -14,6 +14,7 @@ Never invent content about Judit (biography, publications, clients, contact deta
 
 - **Clean Code**: readable, well-named, easy to understand without extra explanation
 - **SOLID**: here mainly single responsibility (HTML for content, CSS for presentation, JS for behaviour)
+- **TDD**: write a failing test first for anything a test can check, then make it pass; check visual changes in a browser
 - **KISS**: prefer the simplest solution that works
 - **DRY**, balanced by the **Rule of Three**: extract shared code at the third repetition, not before
 - **YAGNI**: don't add functionality until it's needed
@@ -23,9 +24,15 @@ Never invent content about Judit (biography, publications, clients, contact deta
 
 ## Commands
 
-Open `site/index.html` in a browser to run the site. The checks need Node.js, and [lychee](https://github.com/lycheeverse/lychee) for links. Run from the repo root:
+Open `site/index.html` in a browser to run the site. The tests need only Python; the HTML check needs Node.js, and the link check needs [lychee](https://github.com/lycheeverse/lychee). Run from the repo root:
 
 ```bash
+# Site tests: picture sizes, files used by style.css, favicon, 404 page
+python -m unittest discover tests
+
+# One test
+python -m unittest tests.test_site.SiteTest.test_gallery_pictures_are_small
+
 # Validate HTML (also reports missing alt text)
 npx --yes vnu-jar@27.1.1 --errors-only --skip-non-html site/
 
@@ -39,7 +46,7 @@ Without these tools installed, the same checks run on every pull request.
 
 `.github/workflows/deploy.yml` has two jobs:
 
-- `check` runs on pull requests and on pushes to `main`. It runs the two commands above, then packages `site/` (on `main` only).
+- `check` runs on pull requests and on pushes to `main`. It runs the site tests and the two checks above, then packages `site/` (on `main` only).
 - `deploy` publishes that package to GitHub Pages. It runs only on `main`, and only if `check` passed.
 
 Everything in `site/` is public on the live site; everything else stays out of the deployment. To roll back, `git revert` the bad commit and push.
@@ -74,9 +81,10 @@ DNS is managed at 123-reg. Keep the NS and SOA records and the `_github-pages-ch
 - The page loads nothing from third parties. The Montserrat font is in `site/fonts/`, split into latin and latin-ext (needed for the Hungarian ő and ű); `OFL.txt` is its licence and must stay with it.
 - The menu and the enlarged picture are native `<dialog>` elements, so the browser handles Escape and keyboard focus. Both fade through the shared `dialog` styles, and any click closes them.
 - The fade deliberately ignores the "reduce motion" setting, because it moves nothing on screen.
-- To add a picture, copy an `<a><img></a>` block in `.gallery` and set the real `width`, `height` and `alt`. Each link points to the full picture, so it still opens without JavaScript. Pictures flow down the first column, then the second.
+- To add a picture, put the full-size `.jpg` in `site/images/` and run `python tools/make_small_pictures.py` (needs Pillow). It writes the gallery version to `site/images/small/` and prints its `width` and `height`. Then copy an `<a><img></a>` block in `.gallery`: the image shows the small version, and the link points to the full one, so it still opens without JavaScript. To replace a picture, delete its small version before running the tool. Pictures flow down the first column, then the second.
 - From 1000px wide, `.cover` fills the left side; `--cover-width` sets its width and the matching page margin. It shows her archive box artwork as a placeholder until Judit provides a new portrait. Narrower screens have no cover, because the same artwork comes first in the gallery; add the portrait to the header there when it arrives.
-- The pipeline does not check `style.css` or `script.js`, including the files `style.css` refers to. Check changes to them in a browser.
+- `404.html` is shown at any unknown address, so its paths must start with `/`.
+- The pipeline checks that files used by `style.css` exist, but not the CSS or `script.js` themselves. Check changes to them in a browser.
 - Don't open files in `site/images/` unless the task needs you to see them; each one uses a lot of context. Use their alt text in `site/index.html` instead.
 
 ## Milestones
@@ -84,4 +92,4 @@ DNS is managed at 123-reg. Keep the NS and SOA records and the `_github-pages-ch
 1. **CI/CD and hosting**: pipeline written; finish the one-time setup above.
 2. **Content**: biography, research and publications, CV as PDF, project titles and descriptions, contact email, new portrait. The current About text is a one-line stand-in, and the image alt texts are drafts for Judit to check.
 3. **Design**: done. Small hand-written stylesheet, white fading menu, click-to-enlarge pictures, no third-party requests.
-4. **Launch polish**: page description and link-preview tags, favicon, 404 page, resized images.
+4. **Launch polish**: 404 page, favicon and small pictures are done. Left: page description and link-preview tags, once the biography is ready.
