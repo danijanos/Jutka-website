@@ -66,6 +66,8 @@ One-time setup:
 | A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (one record each, replacing existing `@` A records) |
 | CNAME | `www` | `danijanos.github.io` |
 
+DNS is managed at 123-reg. Keep the NS and SOA records and the `_github-pages-challenge-danijanos` TXT record, which keeps the domain verified. Records pointing to `31.170.123.89` or `sovdns.com` are leftovers from an old cPanel host that no longer responds. The domain has no working email.
+
 ## Architecture
 
 - `site/style.css` is W3Schools' W3.CSS framework with its `w3-` prefix renamed to `fj-`, left over from the original template. W3.CSS documentation applies if you swap the prefix. Most of it is unused; milestone 3 replaces it.
