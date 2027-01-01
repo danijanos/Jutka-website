@@ -77,6 +77,7 @@ DNS is managed at 123-reg. Keep the NS and SOA records and the `_github-pages-ch
 - `.bgimg` shows her archive box artwork as a placeholder until Judit provides a new portrait. Small and medium screens have no header image, because the same artwork comes first in the portfolio; add the portrait to the header there when it arrives.
 - `#mySidebar` is the slide-in menu, toggled by the inline script. Its links target the section ids.
 - The portfolio grid is two independent columns of stacked images, so an image's position depends on its column.
+- Don't open files in `site/images/` unless the task needs you to see them; each one uses a lot of context. Use their alt text in `site/index.html` instead.
 
 ## Milestones
 
