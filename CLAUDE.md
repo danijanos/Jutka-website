@@ -70,18 +70,18 @@ DNS is managed at 123-reg. Keep the NS and SOA records and the `_github-pages-ch
 
 ## Architecture
 
-- `site/style.css` is W3Schools' W3.CSS framework with its `w3-` prefix renamed to `fj-`, left over from the original template. W3.CSS documentation applies if you swap the prefix. Most of it is unused; milestone 3 replaces it.
-- Site-specific styling is in the `<style>` block and inline `style` attributes in `site/index.html`. Many `fj-` utilities use `!important`, so inline styles can't override them.
-- Breakpoints: small ≤600px, medium 601–992px, large ≥993px (`fj-hide-small`, `fj-hide-medium`, `fj-hide-large`).
-- On large screens a fixed 40%-wide sidebar shows the `.bgimg` background image, and `.fj-main` has a matching inline `margin-left:40%`; keep the two in sync.
-- `.bgimg` shows her archive box artwork as a placeholder until Judit provides a new portrait. Small and medium screens have no header image, because the same artwork comes first in the portfolio; add the portrait to the header there when it arrives.
-- `#mySidebar` is the slide-in menu, toggled by the inline script. Its links target the section ids.
-- The portfolio grid is two independent columns of stacked images, so an image's position depends on its column.
+- One page: content in `site/index.html`, presentation in `site/style.css`, behaviour in `site/script.js`. Keep inline styles and scripts out of the HTML.
+- The page loads nothing from third parties. The Montserrat font is in `site/fonts/`, split into latin and latin-ext (needed for the Hungarian ő and ű); `OFL.txt` is its licence and must stay with it.
+- The menu and the enlarged picture are native `<dialog>` elements, so the browser handles Escape and keyboard focus. Both fade through the shared `dialog` styles, and any click closes them.
+- The fade deliberately ignores the "reduce motion" setting, because it moves nothing on screen.
+- To add a picture, copy an `<a><img></a>` block in `.gallery` and set the real `width`, `height` and `alt`. Each link points to the full picture, so it still opens without JavaScript. Pictures flow down the first column, then the second.
+- From 1000px wide, `.cover` fills the left side; `--cover-width` sets its width and the matching page margin. It shows her archive box artwork as a placeholder until Judit provides a new portrait. Narrower screens have no cover, because the same artwork comes first in the gallery; add the portrait to the header there when it arrives.
+- The pipeline does not check `style.css` or `script.js`, including the files `style.css` refers to. Check changes to them in a browser.
 - Don't open files in `site/images/` unless the task needs you to see them; each one uses a lot of context. Use their alt text in `site/index.html` instead.
 
 ## Milestones
 
 1. **CI/CD and hosting**: pipeline written; finish the one-time setup above.
 2. **Content**: biography, research and publications, CV as PDF, project titles and descriptions, contact email, new portrait. The current About text is a one-line stand-in, and the image alt texts are drafts for Judit to check.
-3. **Design**: replace `style.css` with a small hand-written stylesheet, move inline styles and script out of the HTML, and make the menu usable by keyboard. Host the font locally and drop Font Awesome, so that visitors' browsers contact no third parties.
+3. **Design**: done. Small hand-written stylesheet, white fading menu, click-to-enlarge pictures, no third-party requests.
 4. **Launch polish**: page description and link-preview tags, favicon, 404 page, resized images.
