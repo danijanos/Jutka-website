@@ -1,134 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<title>Judit Ferencz Illustration</title>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-
-<style>
-    body,
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
-        font-family: "Montserrat", sans-serif
-    }
-
-    .fj-row-padding img {
-        margin-bottom: 12px
-    }
-
-    .bgimg {
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-image: url('images/picture_phd-open-box.jpg');
-        min-height: 100%;
-    }
-</style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Judit Ferencz Illustration</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
 
 <body>
+    <div class="cover"></div>
 
-    <!-- Sidebar with image -->
-    <nav class="fj-sidebar fj-hide-medium fj-hide-small" style="width:40%">
-        <div class="bgimg"></div>
-    </nav>
+    <button type="button" class="icon-button" id="open-menu" aria-label="Open menu" aria-haspopup="dialog">☰</button>
 
-    <!-- Hidden Sidebar (reveals when clicked on menu icon)-->
-    <nav class="fj-sidebar fj-black fj-animate-right fj-xxlarge"
-        style="display:none;padding-top:150px;right:0;z-index:2" id="mySidebar">
-        <a href="javascript:void(0)" onclick="closeNav()" class="fj-button fj-black fj-xxxlarge fj-display-topright"
-            style="padding:0 12px;">
-            <i class="fa fa-remove"></i>
-        </a>
-        <div class="fj-bar-block fj-center">
-            <a href="#" class="fj-bar-item fj-button fj-text-grey fj-hover-black" onclick="closeNav()">Home</a>
-            <a href="#portfolio" class="fj-bar-item fj-button fj-text-grey fj-hover-black"
-                onclick="closeNav()">Portfolio</a>
-            <a href="#about" class="fj-bar-item fj-button fj-text-grey fj-hover-black" onclick="closeNav()">About</a>
-            <a href="#contact" class="fj-bar-item fj-button fj-text-grey fj-hover-black"
-                onclick="closeNav()">Contact</a>
-        </div>
-    </nav>
+    <dialog class="menu" id="menu" aria-label="Menu">
+        <button type="button" class="icon-button" aria-label="Close menu">×</button>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </dialog>
 
-    <!-- Page Content -->
-    <div class="fj-main fj-padding-large" style="margin-left:40%">
-
-        <!-- Menu icon to open sidebar -->
-        <span class="fj-button fj-top fj-white fj-xxlarge fj-text-grey fj-hover-text-black" style="width:auto;right:0;"
-            onclick="openNav()"><i class="fa fa-bars"></i></span>
-
-        <!-- Header -->
-        <header class="fj-container fj-center" style="padding:128px 16px" id="home">
-            <h1 class="fj-jumbo"><b>Judit Ferencz</b></h1>
+    <main>
+        <header id="home">
+            <h1>Judit Ferencz</h1>
             <p>Illustrator / Architectural researcher</p>
         </header>
 
-        <!-- Portfolio Section -->
-        <div class="fj-padding-32 fj-content" id="portfolio">
-            <h2 class="fj-text-grey">My works</h2>
-            <hr class="fj-opacity">
-
-            <!-- Grid for photos -->
-            <div class="fj-row-padding" style="margin:0 -16px">
-                <div class="fj-half">
-                    <img src="images/picture_phd-open-box.jpg" alt="Open archive box holding booklets, photographs and a sketchbook about Robin Hood Gardens" style="width:100%">
-                    <img src="images/picture_01.jpg" alt="Pencil drawing of an audience seated around a projection screen at a discussion about gold mining" style="width:100%">
-                    <img src="images/picture_02.jpg" alt="Sketchbook spread with pencil drawings of plants and the handwritten heading Section 226 (1)(a)" style="width:100%">
-                </div>
-
-                <div class="fj-half">
-                    <img src="images/picture_03.jpg" alt="Sketchbook drawing of a person reading at an office desk, with chairs outlined in blue and red" style="width:100%">
-                    <img src="images/picture_04.jpg" alt="Pencil drawing of a person in a headscarf adding onion to a pot on a kitchen stove" style="width:100%">
-                    <img src="images/picture_05.jpg" alt="Sketchbook spread of street market stalls, shoppers and a cafe with overheard conversation" style="width:100%">
-                    <img src="images/picture_06.jpg" alt="Sketchbook drawing of a person in a face shield using a power tool on a wall" style="width:100%">
-                </div>
-                <!-- End photo grid -->
+        <section id="portfolio">
+            <h2>My works</h2>
+            <div class="gallery">
+                <img src="images/picture_phd-open-box.jpg" width="2160" height="1365"
+                    alt="Open archive box holding booklets, photographs and a sketchbook about Robin Hood Gardens">
+                <img src="images/picture_01.jpg" width="2036" height="1440"
+                    alt="Pencil drawing of an audience seated around a projection screen at a discussion about gold mining">
+                <img src="images/picture_02.jpg" width="1982" height="1440"
+                    alt="Sketchbook spread with pencil drawings of plants and the handwritten heading Section 226 (1)(a)">
+                <img src="images/picture_03.jpg" width="2157" height="1440"
+                    alt="Sketchbook drawing of a person reading at an office desk, with chairs outlined in blue and red">
+                <img src="images/picture_04.jpg" width="2096" height="1440"
+                    alt="Pencil drawing of a person in a headscarf adding onion to a pot on a kitchen stove">
+                <img src="images/picture_05.jpg" width="1972" height="1440"
+                    alt="Sketchbook spread of street market stalls, shoppers and a cafe with overheard conversation">
+                <img src="images/picture_06.jpg" width="1080" height="757"
+                    alt="Sketchbook drawing of a person in a face shield using a power tool on a wall">
             </div>
-            <!-- End Portfolio Section -->
-        </div>
+        </section>
 
-        <!-- About Section -->
-        <div class="fj-content fj-justify fj-text-grey fj-padding-32" id="about">
+        <section id="about">
             <h2>About</h2>
-            <hr class="fj-opacity">
             <p>Judit Ferencz is an illustrator and architectural researcher.</p>
-            <!-- End About Section -->
-        </div>
+        </section>
 
-        <!-- Contact Section -->
-        <div class="fj-padding-32 fj-content fj-text-grey" id="contact" style="margin-bottom:64px">
+        <section id="contact">
             <h2>Contact</h2>
-            <hr class="fj-opacity">
-
-            <p><i class="fa fa-instagram fa-fw fj-xxlarge fj-margin-right"></i>
-                <a href="https://www.instagram.com/juditferencz/">@juditferencz on Instagram</a>
-            </p>
-            <!-- End Contact Section -->
-        </div>
-
-        <!-- END PAGE CONTENT -->
-    </div>
-
-    <script>
-        // Open and close sidebar
-        function openNav() {
-            document.getElementById("mySidebar").style.width = "60%";
-            document.getElementById("mySidebar").style.display = "block";
-        }
-
-        function closeNav() {
-            document.getElementById("mySidebar").style.display = "none";
-        }
-    </script>
-
+            <p><a href="https://www.instagram.com/juditferencz/">@juditferencz on Instagram</a></p>
+        </section>
+    </main>
 </body>
 
 </html>
