@@ -66,7 +66,7 @@ One-time setup:
 - [x] Repo Settings → Pages → Custom domain: `juditferencz.co.uk` (do this before changing DNS; no `CNAME` file is needed)
 - [x] 123-reg: remove the web forwarding to Instagram
 - [x] 123-reg: set the DNS records below
-- [ ] Repo Settings → Pages: tick **Enforce HTTPS** once the certificate is ready (up to 24 hours)
+- [x] Repo Settings → Pages: tick **Enforce HTTPS** once the certificate is ready (up to 24 hours)
 
 | Type | Name | Value |
 |---|---|---|
@@ -89,7 +89,7 @@ DNS is managed at 123-reg. Keep the NS and SOA records and the `_github-pages-ch
 
 ## Milestones
 
-1. **CI/CD and hosting**: pipeline written; finish the one-time setup above.
+1. **CI/CD and hosting**: done.
 2. **Content**: biography, research and publications, CV as PDF, project titles and descriptions, contact email, new portrait. The current About text is a one-line stand-in, and the image alt texts are drafts for Judit to check.
 3. **Design**: done. Small hand-written stylesheet, white fading menu, click-to-enlarge pictures, no third-party requests.
 4. **Launch polish**: 404 page, favicon and small pictures are done. Left: page description and link-preview tags, once the biography is ready.
