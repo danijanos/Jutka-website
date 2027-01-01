@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+    <!-- The open archive box: blue lid, green spine, red base, with a page in each half. -->
+    <rect x="1" y="5" width="13" height="22" rx="1" fill="#2f5fc4"/>
+    <rect x="14" y="6" width="4" height="20" fill="#1f5b45"/>
+    <rect x="18" y="5" width="13" height="22" rx="1" fill="#b5202e"/>
+    <rect x="4" y="9" width="9" height="14" fill="#f5e88c"/>
+    <rect x="20" y="9" width="8" height="14" fill="#fff"/>
+</svg>
