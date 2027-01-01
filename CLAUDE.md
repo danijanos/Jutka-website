@@ -52,12 +52,13 @@ GitHub Pages, chosen over Oracle Cloud because a static site needs no server to 
 
 One-time setup:
 
-- [ ] Make the repo public
-- [ ] Repo Settings → Pages → Source: **GitHub Actions**
-- [ ] Push to `main`, and check the site at the `github.io` address
-- [ ] GitHub profile Settings → Pages: verify `juditferencz.co.uk` with the TXT record it gives (prevents domain takeover)
-- [ ] Repo Settings → Pages → Custom domain: `juditferencz.co.uk` (do this before changing DNS; no `CNAME` file is needed)
-- [ ] 123-reg: remove the web forwarding to Instagram, then set the DNS records below
+- [x] Make the repo public
+- [x] Repo Settings → Pages → Source: **GitHub Actions**
+- [x] Push to `main`, and check the site at the `github.io` address
+- [x] GitHub profile Settings → Pages: verify `juditferencz.co.uk` with the TXT record it gives (prevents domain takeover)
+- [x] Repo Settings → Pages → Custom domain: `juditferencz.co.uk` (do this before changing DNS; no `CNAME` file is needed)
+- [x] 123-reg: remove the web forwarding to Instagram
+- [ ] 123-reg: set the DNS records below
 - [ ] Repo Settings → Pages: tick **Enforce HTTPS** once the certificate is ready (up to 24 hours)
 
 | Type | Name | Value |
